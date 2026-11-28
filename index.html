@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tindle Goods</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#F2F3F1; --card:#FFFFFF; --tile:#E3E7E2; --ink:#15191A; --muted:#4F5857;
+  --line:#C9CFCA; --field:#7C8480; --accent:#1F5C4D; --danger:#B3261E;
+  --display:'Bricolage Grotesque',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.5}
+a{color:var(--ink)} a:hover{color:var(--accent)}
+button,input{font-family:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:max(16px,min(5vw,48px))}
+h1,h2,h3{font-family:var(--display);margin:0;letter-spacing:-0.02em}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border:0;border-radius:999px;background:var(--accent);color:#fff;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer}
+.btn:hover{color:#fff;filter:brightness(1.1)}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.ghost:hover{color:var(--ink);background:var(--tile)}
+
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-block:20px}
+.logo{font-family:var(--display);font-weight:700;font-size:24px;letter-spacing:-.02em;text-decoration:none}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;font-size:15px;font-weight:500}
+nav a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+nav .pill{background:var(--accent);color:#fff;padding:0 18px;border-radius:999px;gap:8px}
+nav .pill:hover{color:#fff}
+nav .count{background:#fff;color:var(--ink);border-radius:999px;min-width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:600}
+
+.hero .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:48px;padding-block:48px 72px}
+.hero .copy{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:24px}
+.hero h1{font-size:clamp(40px,6.4vw,76px);line-height:1.02;letter-spacing:-.03em;text-wrap:balance}
+.hero p{margin:0;font-size:18px;color:var(--muted);max-width:46ch}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hero .art{flex:1 1 320px;max-width:520px;aspect-ratio:1/1;background:var(--tile);border-radius:24px;display:flex;align-items:center;justify-content:center}
+
+#shop .wrap{padding-block:24px 88px}
+#shop .head{display:flex;flex-direction:column;gap:8px;margin-bottom:32px}
+#shop h2,#checkout h2{font-size:clamp(30px,4vw,44px);text-wrap:balance}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:24px}
+.card{background:var(--card);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.card .tile{background:var(--tile);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.card .tile img{width:100%;height:100%;object-fit:cover}
+.card .tile span{font-family:var(--display);font-weight:700;font-size:72px;color:var(--accent)}
+.card .body{padding:24px;display:flex;flex-direction:column;gap:12px;flex:1}
+.card .row{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px}
+.card h3{font-size:22px}
+.card .price{font-weight:600;font-variant-numeric:tabular-nums}
+.card p{margin:0;color:var(--muted);font-size:15px;flex:1}
+.stepper{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1.5px solid var(--ink);border-radius:999px;padding:4px}
+.stepper button{width:44px;height:44px;border:0;border-radius:999px;background:var(--tile);color:var(--ink);font-size:20px;cursor:pointer}
+.stepper span{font-weight:600;font-variant-numeric:tabular-nums}
+.card .btn{width:100%}
+
+#checkout{background:#fff}
+#checkout .wrap{padding-block:80px;display:flex;flex-direction:column;gap:32px}
+.layout{display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start}
+.layout>.main{flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:32px}
+.layout>aside{flex:1 1 320px;min-width:0;background:var(--bg);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:20px;position:sticky;top:16px}
+fieldset{border:0;margin:0;padding:0;min-width:0;display:flex;flex-direction:column;gap:16px}
+legend{padding:0;margin-bottom:16px;font-family:var(--display);font-weight:700;font-size:22px}
+.field{display:flex;flex-direction:column;gap:6px}
+label{font-size:14px;font-weight:500}
+input[type=text],input[type=tel]{height:48px;padding:0 14px;border-radius:10px;border:1.5px solid var(--field);background:#fff;color:var(--ink);font-size:16px;width:100%}
+input[aria-invalid=true]{border-color:var(--danger)}
+.err{font-size:14px;color:var(--danger);min-height:0}
+.hint{font-size:13px;color:var(--muted)}
+.pay{background:var(--bg);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.pay .big{font-family:var(--display);font-weight:700;font-size:clamp(24px,4vw,32px);letter-spacing:.01em;overflow-wrap:anywhere}
+.pay dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:15px}
+.pay dt{color:var(--muted)} .pay dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+.pay ol{margin:0;padding-left:20px;font-size:15px;color:#2C3433;display:flex;flex-direction:column;gap:4px}
+.drop{border:2px dashed var(--field);border-radius:12px;padding:20px;background:#fff;display:flex;flex-direction:column;gap:8px}
+.drop[data-invalid=true]{border-color:var(--danger)}
+.drop input{font-size:15px;max-width:100%}
+.ok{font-size:14px;font-weight:500;color:var(--accent);overflow-wrap:anywhere}
+.lines{display:flex;flex-direction:column;gap:12px}
+.line{display:flex;justify-content:space-between;gap:16px;font-size:15px}
+.line .q{color:var(--muted)}
+.sums{border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.sums div{display:flex;justify-content:space-between;gap:16px;font-variant-numeric:tabular-nums}
+.sums .total{font-weight:600;font-size:18px}
+.notice{border-radius:12px;padding:14px 16px;font-size:14px;background:#FFF4D6;color:#5A4300}
+.notice.bad{background:#FBE4E1;color:#7A1C15}
+.done{background:var(--bg);border-radius:20px;padding:40px;max-width:640px;display:flex;flex-direction:column;gap:16px}
+.done h3{font-size:28px}
+.done p{margin:0}
+footer .wrap{padding-block:32px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted)}
+footer b{font-family:var(--display);color:var(--ink)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" id="logo"></a>
+    <nav aria-label="Main">
+      <a href="#shop">Shop</a>
+      <a href="#checkout">Checkout</a>
+      <a class="pill" href="#checkout">Your order <span class="count" id="cartCount">0</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="copy">
+      <h1>Small things, carried every day.</h1>
+      <p>Watches, eyewear, leather goods and jewellery made to outlast the season. Choose your pieces, pay with Vodafone Cash and upload your receipt.</p>
+      <div class="actions">
+        <a class="btn" href="#shop">Shop the collection</a>
+        <a class="btn ghost" href="#checkout">Go to checkout</a>
+      </div>
+    </div>
+    <div class="art">
+      <svg viewBox="0 0 160 120" width="78%" role="img" aria-label="Illustration of a field watch">
+        <rect x="70" y="2" width="20" height="116" rx="4" fill="#B9C2BC"/>
+        <circle cx="80" cy="60" r="34" fill="#FFFFFF" stroke="#15191A" stroke-width="3"/>
+        <circle cx="80" cy="60" r="28" fill="none" stroke="#C9CFCA" stroke-width="1"/>
+        <line x1="80" y1="60" x2="80" y2="40" stroke="#15191A" stroke-width="3" stroke-linecap="round"/>
+        <line x1="80" y1="60" x2="95" y2="66" stroke="#15191A" stroke-width="3" stroke-linecap="round"/>
+        <line x1="80" y1="60" x2="68" y2="78" stroke="#1F5C4D" stroke-width="1.5" stroke-linecap="round"/>
+        <rect x="112" y="56" width="5" height="8" rx="1.5" fill="#15191A"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="shop">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">The collection</span>
+      <h2>Our pieces</h2>
+    </div>
+    <div id="loadNotice" class="notice" hidden style="margin-bottom:24px"></div>
+    <div id="grid" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="checkout">
+  <div class="wrap">
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <span class="eyebrow">Checkout</span>
+      <h2>Place your order</h2>
+    </div>
+
+    <div id="formArea" class="layout">
+      <form id="orderForm" class="main" novalidate>
+        <fieldset>
+          <legend>Pay with Vodafone Cash</legend>
+          <div class="pay">
+            <span class="hint">Send exactly this amount</span>
+            <span class="big" id="payTotal">EGP 0</span>
+            <dl>
+              <dt>Vodafone Cash number</dt><dd id="vfNumber"></dd>
+              <dt>Account name</dt><dd id="vfName"></dd>
+            </dl>
+            <div><button type="button" class="btn ghost" id="copyNumber" style="min-height:44px">Copy number</button></div>
+            <ol>
+              <li>Choose your items above.</li>
+              <li>Send the total to the number shown, from your own Vodafone Cash wallet.</li>
+              <li>Take a screenshot of the confirmation and upload it below.</li>
+            </ol>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Your details</legend>
+          <div class="field"><label for="name">Full name</label><input id="name" type="text" autocomplete="name"><span class="err" id="err-name" role="alert"></span></div>
+          <div class="field"><label for="phone">Mobile number</label><input id="phone" type="tel" autocomplete="tel" placeholder="01X XXXX XXXX"><span class="err" id="err-phone" role="alert"></span></div>
+          <div class="field"><label for="paidFrom">Vodafone Cash number you paid from</label><input id="paidFrom" type="tel" placeholder="010 XXXX XXXX"><span class="hint">We use this to match your payment.</span><span class="err" id="err-paidFrom" role="alert"></span></div>
+          <div class="field"><label for="address">Delivery address</label><input id="address" type="text" autocomplete="street-address" placeholder="Street, building, apartment"><span class="err" id="err-address" role="alert"></span></div>
+          <div class="field"><label for="city">City</label><input id="city" type="text" autocomplete="address-level2"><span class="err" id="err-city" role="alert"></span></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Payment receipt</legend>
+          <div class="field">
+            <label for="receipt">Upload your receipt (required)</label>
+            <div class="drop" id="drop">
+              <input id="receipt" type="file" accept="image/png,image/jpeg,image/webp,application/pdf" aria-required="true">
+              <span class="hint">JPG, PNG, WEBP or PDF, up to 5 MB.</span>
+              <span class="ok" id="fileOk" hidden></span>
+            </div>
+            <span class="err" id="err-receipt" role="alert"></span>
+          </div>
+        </fieldset>
+      </form>
+
+      <aside aria-label="Order summary">
+        <h3 style="font-size:22px">Order summary</h3>
+        <p id="emptyMsg" class="hint" style="margin:0;font-size:15px">Your order is empty. Add items from the collection above.</p>
+        <div class="lines" id="lines"></div>
+        <div class="sums" id="sums" hidden>
+          <div><span>Subtotal</span><span id="sSub"></span></div>
+          <div><span>Shipping</span><span id="sShip"></span></div>
+          <div class="total"><span>Total</span><span id="sTotal"></span></div>
+        </div>
+        <span class="err" id="err-cart" role="alert"></span>
+        <div id="submitNotice" class="notice bad" hidden role="alert"></div>
+        <button class="btn" type="submit" form="orderForm" id="submitBtn" style="min-height:52px;font-size:16px">Place order</button>
+        <p class="hint" style="margin:0">Your order is confirmed once we have matched the receipt to your transfer.</p>
+      </aside>
+    </div>
+
+    <div id="doneArea" class="done" hidden role="status">
+      <h3>Thank you, we have your order.</h3>
+      <p>Your order number is <b id="doneId"></b>. We received your receipt and will match it to your transfer of <b id="doneTotal"></b>. Keep this number if you need to contact us.</p>
+      <div><button type="button" class="btn ghost" id="newOrder">Start a new order</button></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b id="footName"></b>
+    <span id="footContact"></span>
+  </div>
+</footer>
+
+<script>
+/* ===========================================================================
+   EDIT THIS BLOCK. Everything else can stay as it is.
+   =========================================================================== */
+const CONFIG = {
+  storeName: 'نون',
+  // Paste your Google Apps Script web app URL here (see SETUP.md). Until you do,
+  // the page runs in preview mode: it shows sample products and cannot take orders.
+  orderEndpoint: '',
+  vodafoneNumber: '[01043979824 ]',
+  vodafoneAccountName: '[HANAN]',
+  currency: 'EGP',
+  contact: 'Questions about an order? '[01043979824]'
+};
+/* Sample products, shown only while orderEndpoint is empty or unreachable.
+   Once connected, products come from the "Products" tab of your Google Sheet. */
+const SAMPLE_PRODUCTS = [
+  { id: 'watch', name: 'Field Watch', price: 1900, desc: '38 mm brushed steel case with a scratch-resistant crystal and a quartz movement. Comes on a quick-release canvas strap.', image: '' },
+  { id: 'sun', name: 'Round Sunglasses', price: 1100, desc: 'Lightweight acetate frame with UV400 lenses. Includes a hard case and a microfibre cloth.', image: '' },
+  { id: 'card', name: 'Slim Cardholder', price: 650, desc: 'Vegetable-tanned leather with four card slots and a centre pocket for folded notes.', image: '' },
+  { id: 'tote', name: 'Everyday Tote', price: 850, desc: 'Heavy cotton canvas with reinforced handles and an inner zip pocket. Fits a 14-inch laptop.', image: '' },
+  { id: 'ring', name: 'Signet Ring', price: 1350, desc: 'Solid sterling silver, hand polished, with a flat oval face. Sizes 6 to 11.', image: '' },
+  { id: 'belt', name: 'Leather Belt', price: 720, desc: 'Full-grain leather, 30 mm wide, with a brushed steel buckle.', image: '' }
+];
+const SAMPLE_SHIPPING = 60;
+/* =========================================================================== */
+
+const MAX_BYTES = 5 * 1024 * 1024;
+const state = { products: [], shipping: 0, currency: CONFIG.currency, qty: {}, receipt: null, live: false, busy: false };
+const $ = (id) => document.getElementById(id);
+
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  for (const k in (attrs || {})) {
+    if (k === 'text') el.textContent = attrs[k];
+    else if (k.startsWith('on')) el.addEventListener(k.slice(2), attrs[k]);
+    else el.setAttribute(k, attrs[k]);
+  }
+  kids.forEach((c) => c && el.appendChild(typeof c === 'string' ? document.createTextNode(c) : c));
+  return el;
+}
+const money = (n) => state.currency + ' ' + Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 });
+const isHttps = (u) => /^https:\/\//i.test(u || '');
+
+function totals() {
+  let sub = 0, count = 0;
+  const lines = [];
+  state.products.forEach((p) => {
+    const q = state.qty[p.id] || 0;
+    if (q > 0) { sub += p.price * q; count += q; lines.push({ p, q }); }
+  });
+  const ship = count > 0 ? state.shipping : 0;
+  return { sub, ship, total: sub + ship, count, lines };
+}
+
+function setQty(id, d) {
+  state.qty[id] = Math.max(0, Math.min(9, (state.qty[id] || 0) + d));
+  render();
+}
+
+function render() {
+  const grid = $('grid');
+  grid.replaceChildren();
+  state.products.forEach((p) => {
+    const q = state.qty[p.id] || 0;
+    const tile = h('div', { class: 'tile' });
+    if (isHttps(p.image)) tile.appendChild(h('img', { src: p.image, alt: p.name, loading: 'lazy' }));
+    else tile.appendChild(h('span', { 'aria-hidden': 'true', text: (p.name || '?').charAt(0).toUpperCase() }));
+    const action = q === 0
+      ? h('button', { type: 'button', class: 'btn', text: 'Add to order', onclick: () => setQty(p.id, 1) })
+      : h('div', { class: 'stepper' },
+          h('button', { type: 'button', 'aria-label': 'Remove one ' + p.name, text: '−', onclick: () => setQty(p.id, -1) }),
+          h('span', { text: q + ' in your order' }),
+          h('button', { type: 'button', 'aria-label': 'Add one more ' + p.name, text: '+', onclick: () => setQty(p.id, 1) }));
+    grid.appendChild(h('article', { class: 'card' }, tile,
+      h('div', { class: 'body' },
+        h('div', { class: 'row' }, h('h3', { text: p.name }), h('span', { class: 'price', text: money(p.price) })),
+        h('p', { text: p.desc }),
+        action)));
+  });
+
+  const t = totals();
+  $('cartCount').textContent = String(t.count);
+  $('emptyMsg').hidden = t.count > 0;
+  $('sums').hidden = t.count === 0;
+  const lines = $('lines');
+  lines.replaceChildren();
+  t.lines.forEach(({ p, q }) => lines.appendChild(h('div', { class: 'line' },
+    h('span', {}, p.name + ' ', h('span', { class: 'q', text: '× ' + q })),
+    h('span', { text: money(p.price * q) }))));
+  $('sSub').textContent = money(t.sub);
+  $('sShip').textContent = money(t.ship);
+  $('sTotal').textContent = money(t.total);
+  $('payTotal').textContent = money(t.total);
+  if (t.count > 0) $('err-cart').textContent = '';
+}
+
+async function loadProducts() {
+  const note = $('loadNotice');
+  if (!CONFIG.orderEndpoint) {
+    state.products = SAMPLE_PRODUCTS; state.shipping = SAMPLE_SHIPPING;
+    note.textContent = 'Preview mode: these are sample products and orders cannot be sent yet. Add your Apps Script URL to CONFIG.orderEndpoint to go live.';
+    note.hidden = false; render(); return;
+  }
+  try {
+    const r = await fetch(CONFIG.orderEndpoint);
+    const d = await r.json();
+    if (!d.ok || !Array.isArray(d.products)) throw new Error('bad response');
+    state.products = d.products; state.shipping = Number(d.shippingFee) || 0;
+    state.currency = d.currency || CONFIG.currency; state.live = true;
+    if (d.products.length === 0) { note.textContent = 'No products are available right now. Please check back soon.'; note.hidden = false; }
+  } catch (e) {
+    state.products = SAMPLE_PRODUCTS; state.shipping = SAMPLE_SHIPPING;
+    note.textContent = 'We could not load the live product list, so orders are paused. Please refresh the page or try again later.';
+    note.classList.add('bad'); note.hidden = false;
+  }
+  render();
+}
+
+/* ---- Form ---- */
+function normPhone(v) {
+  let s = String(v || '').replace(/[\s\-()]/g, '');
+  if (s.startsWith('+20')) s = '0' + s.slice(3);
+  else if (s.startsWith('0020')) s = '0' + s.slice(4);
+  else if (s.startsWith('20') && s.length === 12) s = '0' + s.slice(2);
+  return /^01[0125]\d{8}$/.test(s) ? s : '';
+}
+function fail(id, msg) {
+  const el = $('err-' + id); if (el) el.textContent = msg || '';
+  const input = $(id); if (input && input.tagName === 'INPUT' && input.type !== 'file') input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+  if (id === 'receipt') $('drop').dataset.invalid = msg ? 'true' : 'false';
+  return !msg;
+}
+
+/* Phone photos are large, so images are shrunk before upload. PDFs are sent as they are. */
+function shrinkImage(file) {
+  return new Promise((resolve) => {
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return resolve(file);
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, 1800 / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      c.toBlob((b) => resolve(b && b.size < file.size ? new File([b], file.name.replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' }) : file), 'image/jpeg', 0.85);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); resolve(file); };
+    img.src = url;
+  });
+}
+function toBase64(file) {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(String(r.result).split(',')[1] || '');
+    r.onerror = reject;
+    r.readAsDataURL(file);
+  });
+}
+
+$('receipt').addEventListener('change', async (e) => {
+  const f = e.target.files && e.target.files[0];
+  state.receipt = null; $('fileOk').hidden = true;
+  if (!f) return;
+  if (!/^(image\/(jpeg|png|webp)|application\/pdf)$/.test(f.type)) { e.target.value = ''; fail('receipt', 'Upload a JPG, PNG, WEBP or PDF file.'); return; }
+  const ready = await shrinkImage(f);
+  if (ready.size > MAX_BYTES) { e.target.value = ''; fail('receipt', 'That file is larger than 5 MB. Upload a smaller one.'); return; }
+  state.receipt = ready; fail('receipt', '');
+  $('fileOk').textContent = 'Attached: ' + f.name; $('fileOk').hidden = false;
+});
+
+$('copyNumber').addEventListener('click', async () => {
+  const btn = $('copyNumber');
+  try { await navigator.clipboard.writeText(CONFIG.vodafoneNumber); btn.textContent = 'Copied'; }
+  catch (e) { btn.textContent = 'Select the number and copy it'; }
+  setTimeout(() => { btn.textContent = 'Copy number'; }, 2000);
+});
+
+$('orderForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (state.busy) return;
+  const t = totals();
+  const v = (id) => $(id).value.trim();
+  const phone = normPhone(v('phone')), paidFrom = normPhone(v('paidFrom'));
+  const results = [
+    fail('name', v('name') ? '' : 'Enter your full name.'),
+    fail('phone', phone ? '' : 'Enter a valid Egyptian mobile number, for example 010 1234 5678.'),
+    fail('paidFrom', paidFrom ? '' : 'Enter the Vodafone Cash number you paid from.'),
+    fail('address', v('address') ? '' : 'Enter your delivery address.'),
+    fail('city', v('city') ? '' : 'Enter your city.'),
+    fail('receipt', state.receipt ? '' : 'Attach your payment receipt to place the order.')
+  ];
+  const cartOk = t.count > 0;
+  $('err-cart').textContent = cartOk ? '' : 'Add at least one item to your order.';
+  if (!results.every(Boolean) || !cartOk) { const first = document.querySelector('[aria-invalid="true"]'); if (first) first.focus(); return; }
+
+  const notice = $('submitNotice'); notice.hidden = true;
+  if (!CONFIG.orderEndpoint || !state.live) {
+    notice.textContent = 'Ordering is not connected yet, so nothing was sent.'; notice.hidden = false; return;
+  }
+
+  state.busy = true; $('submitBtn').disabled = true; $('submitBtn').textContent = 'Sending…';
+  try {
+    const payload = {
+      items: t.lines.map(({ p, q }) => ({ id: p.id, qty: q })),
+      name: v('name'), phone, paidFrom, address: v('address'), city: v('city'),
+      receipt: { name: state.receipt.name, data: await toBase64(state.receipt) }
+    };
+    const res = await fetch(CONFIG.orderEndpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
+    const out = await res.json();
+    if (!out.ok) throw new Error(out.error || 'failed');
+    $('doneId').textContent = out.orderId; $('doneTotal').textContent = money(out.total);
+    $('formArea').hidden = true; $('doneArea').hidden = false;
+    $('doneArea').scrollIntoView({ block: 'center' });
+  } catch (err) {
+    notice.textContent = (err && err.message && err.message !== 'failed' && !/fetch|JSON|network/i.test(err.message))
+      ? err.message : 'We could not send your order. Check your connection and try again. Nothing was charged.';
+    notice.hidden = false;
+  } finally {
+    state.busy = false; $('submitBtn').disabled = false; $('submitBtn').textContent = 'Place order';
+  }
+});
+
+$('newOrder').addEventListener('click', () => {
+  state.qty = {}; state.receipt = null;
+  $('orderForm').reset(); $('fileOk').hidden = true;
+  $('doneArea').hidden = true; $('formArea').hidden = false;
+  render(); window.scrollTo({ top: $('shop').offsetTop });
+});
+
+/* ---- Boot ---- */
+document.title = CONFIG.storeName;
+$('logo').textContent = CONFIG.storeName;
+$('footName').textContent = CONFIG.storeName;
+$('footContact').textContent = CONFIG.contact;
+$('vfNumber').textContent = CONFIG.vodafoneNumber;
+$('vfName').textContent = CONFIG.vodafoneAccountName;
+loadProducts();
+</script>
+</body>
+</html>
